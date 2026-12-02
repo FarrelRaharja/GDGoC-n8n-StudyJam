@@ -1,0 +1,156 @@
+{
+  "name": "P2 N8N",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "P2-Test",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "62133bb5-05c8-422a-941e-f23eb146ba55",
+      "name": "Webhook",
+      "webhookId": "a246e479-f6d2-4f61-870f-1b5f3a777555"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "46bf73a1-91cf-426c-83ad-8df12bc43514",
+              "name": "Status",
+              "value": "Succes",
+              "type": "string"
+            },
+            {
+              "id": "9138e927-f8fb-43f4-892a-e0be4d1f5403",
+              "name": "prompt",
+              "value": "=Coba dong komentarin {{ $json.body.Nama }} dan dia punya {{ $json.body.Hobi }}. pastikan 1 paragaraf",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "de38a19a-c916-4784-968a-927637a309f9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.content.parts[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "a3f70e39-8f6e-4c73-be51-82ce3096a9a0",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview",
+          "cachedResultName": "Gemini 3 Flash Preview",
+          "cachedResultUrl": ""
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.prompt }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        0
+      ],
+      "id": "46ff9a4a-d823-4de9-b37a-0f704d7cddac",
+      "name": "Message a model",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zJYoe4RXDun8ggRC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "87429585-2df2-412e-9440-018f35ca7f77",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7d9b15aa93573733a3527a080e6b93e87560620e0f3c31ff9abd4543d685423d"
+  },
+  "nodeGroups": [],
+  "id": "yw3douP9WW7LONhI",
+  "tags": []
+}
