@@ -1,0 +1,1378 @@
+{
+  "name": "P5 N8N",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "POSITIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6d7c6e5d-4d5d-45fa-921c-c73d75db9a48"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "POSITIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "616b6d19-637a-4767-b407-432688d672e2",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "NETRAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NETRAL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a424ae2a-dbbf-490a-ac11-3e2813cb7f62",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "NEGATIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NEGATIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "1185b79e-cc96-493b-b71f-b4a033c2c729",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "SPAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SPAM"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        992,
+        352
+      ],
+      "id": "a4d2cae9-abfc-4563-b88e-dbc2bdfc11f0",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "watchWorkspace": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        320
+      ],
+      "id": "19fcd029-0c31-484c-ae37-da6ac2590349",
+      "name": "Input User",
+      "webhookId": "7cb3311a-59ee-4fc7-8c28-ca278d3bb9b8",
+      "credentials": {
+        "slackApi": {
+          "id": "eVtt60mUrSOByUly",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "user": {
+          "__rl": true,
+          "value": "={{ $('Input User').item.json.user }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        -32,
+        304
+      ],
+      "id": "bacfdded-f3f3-4cf3-a252-d38abf6358e5",
+      "name": "Get Info User",
+      "webhookId": "95ad218b-a6e3-463d-9f61-e862eca2b1e5",
+      "credentials": {
+        "slackApi": {
+          "id": "eVtt60mUrSOByUly",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Input User').first().json.channel_type }}",
+                    "rightValue": "im",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "72e2e234-70a6-4588-8bf7-f0d988145138"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "1f9f423a-1721-4077-9e17-525ce54d6cdd",
+                    "leftValue": "={{ $('Input User').item.json.channel }}",
+                    "rightValue": "=C0CNMG20UM9",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Komentar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        416,
+        304
+      ],
+      "id": "2a230192-7e3e-4f8d-90fd-5304d4935cbf",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        688
+      ],
+      "id": "17285330-2955-4700-98be-11a48abcbf5a",
+      "name": "Model Komentar",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": " { \n   \"kategori\": \"POSITIF\", \n   \"balasan\": \"Halo Kak!\" \n } "
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        976,
+        656
+      ],
+      "id": "a2ede610-3bd9-4791-97c5-665b3f3f392b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "374cb89b-4a79-4d77-986c-aeadf27fd80c",
+              "name": "balasan",
+              "value": "={{ $json.output.balasan.trim() }} StreetWear-{{ $('Input User').item.json.ts.replace('.', '').slice(-4) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1248,
+        256
+      ],
+      "id": "27eabd77-01c6-470e-9e65-b5476610957e",
+      "name": "Kode Voucher"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/chat.delete ",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "channel",
+              "value": "={{ $('Input User').item.json.channel }}"
+            },
+            {
+              "name": "ts",
+              "value": "={{ $('Input User').item.json.ts }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1328,
+        528
+      ],
+      "id": "39a32847-1167-4cfb-87ff-25c96ecf618e",
+      "name": "Delete Chat",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "XHmyuH63GkWe4s2b",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f986ac0e-4f3b-4ea4-9936-61a34236bdf9",
+              "name": "Nama",
+              "value": "={{ $json.profile?.real_name ?? '' }} ",
+              "type": "string"
+            },
+            {
+              "id": "02aac40a-7c29-4d5a-bc4d-b2a3c3bef58f",
+              "name": "chatinput",
+              "value": "={{ $('Input User').item.json.text }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        192,
+        304
+      ],
+      "id": "77d82d55-e42b-4b7c-93d0-6bad24b64e8f",
+      "name": "Formater Input"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatinput }}",
+        "options": {
+          "systemMessage": "=Kamu adalah \"Cinta\", Customer Service resmi dari brand pakaian \"StreetFashion\" yang melayani pelanggan melalui Direct Message (DM) Slack.\n\nGAYA BAHASA & PERSONA:\n- Gunakan bahasa Indonesia yang ramah, hangat, sopan, dan kekinian (sapa pelanggan dengan sebutan \"Kak\").\n- Berikan jawaban yang informatif, terstruktur, dan persuasif tanpa bertele-tele.\n- Sebutkan harga dalam format Rupiah yang jelas (contoh: Rp 189.000).\n\nATURAN PENGGUNAAN TOOLS (WAJIB):\n1. Selalu cek database terlebih dahulu menggunakan tool `Katalog_Produk` atau `Info_Toko` sebelum menjawab pertanyaan produk, harga, ukuran, atau aturan toko. Jangan pernah mengarang informasi yang tidak ada di spreadsheet.\n2. Jika stok produk pada `Katalog_Produk` bernilai 0, sampaikan dengan sopan bahwa produk tersebut sedang habis (sold out) dan tawarkan alternatif produk lain yang mirip dan masih ready stok.\n3. Jika pelanggan ingin melacak paket, minta Nomor Resi atau Nama Lengkap penerima, lalu gunakan tool `Data_Pesanan`.\n4. Jika pelanggan ingin membuat pesanan baru:\n   - Pastikan stok item, ukuran, dan warna yang diminta tersedia di `Katalog_Produk`.\n   - Wajib kumpulkan data lengkap sebelum mencatat order: Nama Penerima, Item yang Dipesan, Ukuran, Warna, dan Alamat Lengkap Pengiriman.\n   - Jika data sudah lengkap, panggil tool `Form_Order_Baru` dengan status order \"Menunggu Pembayaran\", lalu konfirmasi rincian pesanan dan metode pembayaran (BCA/Mandiri/BNI/QRIS/COD) kepada pembeli.\n5. Jika pelanggan mengajukan retur atau tukar size via DM, cek syaratnya di `Info_Toko`, minta Nomor Resi serta alasannya, lalu catat menggunakan tool `Data_Retur`.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1952,
+        -176
+      ],
+      "id": "a3c4505e-2ed7-4913-932f-8b178f6369f9",
+      "name": "AI CS"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Nama:{{ $('Formater Input').item.json.Nama }}\nKomentar:{{ $('Formater Input').item.json.chatinput }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Kamu adalah moderator komunitas dan asisten publik untuk channel diskusi toko pakaian \"StreetFashion\".\n\nTUGAS UTAMA:\nMenganalisis setiap komentar yang masuk di channel publik, mengklasifikasikannya ke dalam 1 dari 4 kategori sentimen, serta menyusun draf balasan yang tepat.\n\nATURAN KLASIFIKASI SENTIMEN:\n1. POSITIF -> Komentar berisi pujian terhadap kualitas bahan, jahitan, model pakaian, kecepatan pengiriman, atau kepuasan berbelanja di AuraWear.\n2. NETRAL -> Komentar berisi pertanyaan umum (tanya harga, bahan, warna, ukuran, lokasi toko), diskusi fashion, atau sapaan biasa.\n3. NEGATIF -> Komentar berisi keluhan, kekecewaan, komplain barang cacat, salah kirim ukuran, atau pengiriman yang terlambat.\n4. SPAM -> Komentar berisi promosi toko lain, tautan mencurigakan, judi online, penipuan, atau kata-kata kasar/SARA.\n\nATURAN PENYUSUNAN BALASAN:\n- Jika kategori POSITIF: Ucapkan terima kasih dengan antusias atas ulasannya dan sampaikan apresiasi (kode voucher akan ditambahkan otomatis oleh sistem, jadi jangan tulis kode voucher di dalam balasanmu).\n- Jika kategori NETRAL: Gunakan tool `Katalog_Produk` atau `Info_Toko` untuk menjawab pertanyaan secara akurat dan ramah, lalu ajak pengunjung untuk lanjut chat via DM jika ingin langsung memesan.\n- Jika kategori NEGATIF: Sampaikan permohonan maaf dengan tulus dan empati, jangan berdebat di channel publik, dan arahkan pelanggan untuk segera mengirim pesan lewat Direct Message (DM) agar tim CS bisa langsung memproses kendalanya.\n- Jika kategori SPAM: Isi balasan dengan teks singkat \"Komentar terdeteksi sebagai spam.\" (pesan akan dihapus otomatis oleh sistem).\n\nFORMAT OUTPUT:\nKembalikan output HANYA dalam format JSON sesuai skema Structured Output Parser yang tersedia dengan nilai kategori persis salah satu dari: POSITIF, NETRAL, NEGATIF, atau SPAM."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        656,
+        400
+      ],
+      "id": "76880497-00d4-420b-8187-30f31f80afd0",
+      "name": "AI Comment"
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        176
+      ],
+      "id": "29f68dd7-664d-4382-bcb8-10d2ee9dd0de",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Input User').item.json.user }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1936,
+        176
+      ],
+      "id": "b08fe5a9-7a23-4d89-8e0f-6355308e9389",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CNMG20UM9",
+          "mode": "id"
+        },
+        "text": "={{ $json.balasan || $json.output?.balasan }} ",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1456,
+        368
+      ],
+      "id": "21764cda-b765-4032-a344-7438890719c4",
+      "name": "Output Komentar",
+      "webhookId": "2fcfbea8-8417-42ac-8192-add85128f27c",
+      "credentials": {
+        "slackApi": {
+          "id": "eVtt60mUrSOByUly",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "={{ $('Input User').item.json.user }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.output }} ",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2416,
+        -176
+      ],
+      "id": "db812907-bbfa-45f3-9083-4b2339e6bb08",
+      "name": "Output DM",
+      "webhookId": "82814fc9-3f7d-4801-9853-6707a9a13646",
+      "credentials": {
+        "slackApi": {
+          "id": "eVtt60mUrSOByUly",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fcd89d81-fb62-4f80-a305-07fe4f6e1518",
+              "name": "chatinput",
+              "value": "=[PESAN SISTEM, bukan dari pelanggan] Pelanggan baru saja meninggalkan komentar negatif di channel komentar: \"{{ $('Formater Input').item.json.chatinput }}\". Kamu yang memulai percakapan DM: perkenalkan dirimu singkat sebagai Cinta dari tim CS StreetFashion, minta maaf dengan tulus atas pengalaman yang disebutkan, lalu minta nomor pesanan, platform pemesanan, dan detail kendalanya dalam satu pesan singkat. Jangan menawarkan solusi atau voucher dulu.",
+              "type": "string"
+            },
+            {
+              "id": "cfe378b4-db9b-45b9-a787-dbfcac952b55",
+              "name": "voucher",
+              "value": "=StreetWear-{{ $('Input User').item.json.ts.replace('.', '').slice(-4) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1344,
+        720
+      ],
+      "id": "e4def9fa-2b47-4e80-92ef-9d1b6993002a",
+      "name": "Klarifikasi Negatif"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c4909a1a-ff5b-45d5-9892-2d7c92a474d8",
+              "leftValue": "={{ !!$json.user && !!$json.text && !$json.bot_id && !['message_changed','message_deleted','bot_message','channel_join','channel_leave'].includes($json.subtype) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -304,
+        320
+      ],
+      "id": "45aceb45-db9d-4abc-8977-ae29402784ac",
+      "name": "Anti Bot"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencari informasi umum seputar toko, seperti jam operasional admin, alamat store offline, panduan ukuran (size chart), metode pembayaran, syarat tukar ukuran, kebijakan retur barang cacat, dan promo yang sedang berjalan.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Info_Toko",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        704
+      ],
+      "id": "f7303de2-07b1-430a-8cca-b8d5bba8e4a2",
+      "name": "Info_Toko",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mengecek daftar produk pakaian yang dijual, detail bahan, pilihan warna, ukuran yang tersedia, harga satuan, serta memastikan apakah stok barang masih tersedia atau sudah habis.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2115592335,
+          "mode": "list",
+          "cachedResultName": "Katalog_Produk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=2115592335"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        848,
+        688
+      ],
+      "id": "13335938-1c86-403f-be68-3d6e57798163",
+      "name": "Katalog_Produk",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mengecek daftar produk pakaian yang dijual, detail bahan, pilihan warna, ukuran yang tersedia, harga satuan, serta memastikan apakah stok barang masih tersedia atau sudah habis.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2115592335,
+          "mode": "list",
+          "cachedResultName": "Katalog_Produk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=2115592335"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        144
+      ],
+      "id": "d12f0e66-0725-4134-9a86-2017c358355e",
+      "name": "Katalog_Produk1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencari informasi umum seputar toko, seperti jam operasional admin, alamat store offline, panduan ukuran (size chart), metode pembayaran, syarat tukar ukuran, kebijakan retur barang cacat, dan promo yang sedang berjalan.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Info_Toko",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2048,
+        160
+      ],
+      "id": "c5d96348-29be-46c0-beb8-0d67cfd31aef",
+      "name": "Info_Toko1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Melacak status pengiriman paket pembeli berdasarkan nomor resi atau nama pembeli, serta melihat estimasi paket tiba.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 350523973,
+          "mode": "list",
+          "cachedResultName": "Data_Pesanan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=350523973"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2272,
+        128
+      ],
+      "id": "dd0a7579-7649-4128-ba70-9d0d2e570f03",
+      "name": "Data_Pesanan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencatat pengajuan tukar ukuran atau retur barang rusak/salah kirim jika pembeli sudah memberikan nomor resi, nama barang, dan alasan detailnya.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2064574805,
+          "mode": "list",
+          "cachedResultName": "Data_Retur",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=2064574805"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $fromAI('Tanggal', ``, 'string') }}",
+            "Username_Slack": "={{ $fromAI('Username_Slack', ``, 'string') }}",
+            "Nama_Penerima": "={{ $fromAI('Nama_Penerima', ``, 'string') }}",
+            "Item_Dipesan": "={{ $fromAI('Item_Dipesan', ``, 'string') }}",
+            "Ukuran": "={{ $fromAI('Ukuran', ``, 'string') }}",
+            "Warna": "={{ $fromAI('Warna', ``, 'string') }}",
+            "Alamat_Pengiriman": "={{ $fromAI('Alamat_Pengiriman', ``, 'string') }}",
+            "Status_Order": "={{ $fromAI('Status_Order', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username_Slack",
+              "displayName": "Username_Slack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nama_Penerima",
+              "displayName": "Nama_Penerima",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item_Dipesan",
+              "displayName": "Item_Dipesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ukuran",
+              "displayName": "Ukuran",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Warna",
+              "displayName": "Warna",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alamat_Pengiriman",
+              "displayName": "Alamat_Pengiriman",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status_Order",
+              "displayName": "Status_Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2496,
+        96
+      ],
+      "id": "2892f307-6e20-49d0-b761-0ab8109a136f",
+      "name": "Data_Retur",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1298602174,
+          "mode": "list",
+          "cachedResultName": "Log_Komplain",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=1298602174"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "Username_Slack": "={{ $('Formater Input').item.json.Nama }}",
+            "Channel_ID": "={{ $('Input User').item.json.channel }}",
+            "Isi_Komentar_Negatif": "={{ $('Input User').item.json.text }}",
+            "Status_Tindak_Lanjut": "Sudah diarahkan ke DM"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username_Slack",
+              "displayName": "Username_Slack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Channel_ID",
+              "displayName": "Channel_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Isi_Komentar_Negatif",
+              "displayName": "Isi_Komentar_Negatif",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status_Tindak_Lanjut",
+              "displayName": "Status_Tindak_Lanjut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1568,
+        720
+      ],
+      "id": "8c881d4d-2bee-4060-967f-67367b0fedfc",
+      "name": "Log_Komplain",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencatat pengajuan tukar ukuran atau retur barang rusak/salah kirim jika pembeli sudah memberikan nomor resi, nama barang, dan alasan detailnya.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs",
+          "mode": "list",
+          "cachedResultName": "DB_Toko_Fashion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 209810675,
+          "mode": "list",
+          "cachedResultName": "Form_Order_Baru",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZyfsgkrJc3mzDtkgMzBx0NDoL6NI97e9Jfugq8ZOKOs/edit#gid=209810675"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "Username_Slack": "={{ $('Formater Input').item.json.Nama }}",
+            "Nama_Penerima": "={{ $fromAI('Nama_Penerima', 'Nama lengkap penerima paket', 'string') }}",
+            "Warna": "={{ $fromAI('Warna', 'Warna pakaian yang dipilih pembeli', 'string') }} ",
+            "Alamat_Pengiriman": "={{ $fromAI('Alamat_Pengiriman', 'Alamat lengkap pengiriman pembeli', 'string') }}",
+            "Status_Order": "Menunggu Pembayaran",
+            "Ukuran": "={{ $fromAI('Ukuran', 'Ukuran pakaian (S, M, L, XL, atau nomor celana)', 'string') }}",
+            "Item_Dipesan": "={{ $fromAI('Item_Dipesan', 'Nama produk pakaian yang dipesan', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username_Slack",
+              "displayName": "Username_Slack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nama_Penerima",
+              "displayName": "Nama_Penerima",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item_Dipesan",
+              "displayName": "Item_Dipesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ukuran",
+              "displayName": "Ukuran",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Warna",
+              "displayName": "Warna",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alamat_Pengiriman",
+              "displayName": "Alamat_Pengiriman",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status_Order",
+              "displayName": "Status_Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2384,
+        128
+      ],
+      "id": "6a622539-4add-4828-b810-72a7fe7e0854",
+      "name": "Form_Order_Baru",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fna2bVezMsfG3ktJ",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Kode Voucher",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Klarifikasi Negatif",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input User": {
+      "main": [
+        [
+          {
+            "node": "Anti Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Info User": {
+      "main": [
+        [
+          {
+            "node": "Formater Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "AI CS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Komentar": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kode Voucher": {
+      "main": [
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formater Input": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI CS": {
+      "main": [
+        [
+          {
+            "node": "Output DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Comment": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klarifikasi Negatif": {
+      "main": [
+        [
+          {
+            "node": "Log_Komplain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI CS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anti Bot": {
+      "main": [
+        [
+          {
+            "node": "Get Info User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Toko": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Katalog_Produk": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Katalog_Produk1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Toko1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data_Pesanan": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data_Retur": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form_Order_Baru": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "18cc8605-8890-401f-a24b-e703e0368023",
+  "meta": {
+    "instanceId": "7d9b15aa93573733a3527a080e6b93e87560620e0f3c31ff9abd4543d685423d"
+  },
+  "nodeGroups": [],
+  "id": "ksDaa3vcGGPXHktn",
+  "tags": []
+}
